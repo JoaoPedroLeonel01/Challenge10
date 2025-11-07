@@ -32,6 +32,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             
             // 6. DÊ O START no fluxo do Coordinator
             appCoordinator?.start()
+            print("SceneDelegate started")
         }
 
     func sceneDidDisconnect(_ scene: UIScene) {

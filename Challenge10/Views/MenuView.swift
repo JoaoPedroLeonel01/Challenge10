@@ -12,8 +12,10 @@ class MenuView: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .red
         
         self.title = "Menu"
+        
+        print("Menu View Loaded")
     }
 }
