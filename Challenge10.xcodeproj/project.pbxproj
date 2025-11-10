@@ -6,13 +6,8 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		DE2034082EBE71470005F7E9 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DE2034072EBE71470005F7E9 /* Launch Screen.storyboard */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		CD00FB842EBE5C7A002584C3 /* Challenge10.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Challenge10.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		DE2034072EBE71470005F7E9 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -50,7 +45,6 @@
 		CD00FB7B2EBE5C7A002584C3 = {
 			isa = PBXGroup;
 			children = (
-				DE2034072EBE71470005F7E9 /* Launch Screen.storyboard */,
 				CD00FB862EBE5C7A002584C3 /* Challenge10 */,
 				CD00FB852EBE5C7A002584C3 /* Products */,
 			);
@@ -128,7 +122,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DE2034082EBE71470005F7E9 /* Launch Screen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
