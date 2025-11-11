@@ -9,6 +9,8 @@ import UIKit
 
 class FinalCoffeeView: UIViewController {
     
+    weak var coordinator: AppCoordinator?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -16,4 +18,5 @@ class FinalCoffeeView: UIViewController {
         
         self.title = "Final Coffee"
     }
+    
 }

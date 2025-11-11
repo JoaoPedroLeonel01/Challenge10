@@ -22,11 +22,38 @@ class AppCoordinator: Coordinator {
         print("AppCoordinator started")
     }
     
-    func showMenuView() {
+    // MARK: - Navegação entre telas
+    func goToMenuView() {
         let menuVC = MenuView()
         
         navigationController.pushViewController(menuVC, animated: true)
         print("showMenuView called")
+        
+    }
+    
+    // Volta para a tela anterior
+    func goBack() {
+        navigationController.popViewController(animated: true)
+        
+    }
+    
+    func goToEditCoffeeView() {
+        let editCoffeeVC = EditCoffeeView()
+        
+        navigationController.pushViewController(editCoffeeVC, animated: true)
+    }
+    
+    func goToFinalCoffeeView() {
+        let finalCoffeeVC = FinalCoffeeView()
+        finalCoffeeVC.coordinator = self
+        
+        navigationController.pushViewController(finalCoffeeVC, animated: true)
+        
+    }
+
+    // Volta para a tela raiz (MenuView)
+    func goToRoot() {
+        navigationController.popToRootViewController(animated: true)
     }
     
     // No arquivo AppCoordinator.swift
