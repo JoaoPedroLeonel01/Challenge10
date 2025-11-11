@@ -34,7 +34,7 @@ final class EditCoffeeView: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        title = "Edit Your Drink"
+        title = "Edite sua bebida"
         setupLayout()
         bindViewModel()
         configureView(with: viewModel.beverage)
