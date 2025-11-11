@@ -64,18 +64,38 @@ final class EditCoffeeView: UIViewController {
         
         for ingredient in ingredients {
             let button = UIButton(type: .system)
-            button.setTitle(ingredient, for: .normal)
-            button.setTitleColor(.label, for: .normal)
-            button.titleLabel?.font = UIFont.systemFont(ofSize: 16)
-            button.contentHorizontalAlignment = .left
+            
+            // Use UIButton.Configuration to avoid deprecated contentEdgeInsets
+            var config = UIButton.Configuration.plain()
+            config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0)
+            config.title = ingredient
+            config.baseForegroundColor = .label
+            config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+                var attrs = incoming
+                attrs.font = UIFont.systemFont(ofSize: 16)
+                return attrs
+            }
+            button.configuration = config
+            
+            // Alignment and layout
+            button.contentHorizontalAlignment = .leading
+            button.heightAnchor.constraint(equalToConstant: 40).isActive = true
+            
+            // Layer styling
             button.layer.cornerRadius = 8
             button.layer.borderWidth = 1
             button.layer.borderColor = UIColor.systemGray4.cgColor
+            button.layer.masksToBounds = true
+            
+            // Background depending on selection
             button.backgroundColor = selected.contains(ingredient) ? UIColor.systemGreen.withAlphaComponent(0.2) : .clear
-            button.heightAnchor.constraint(equalToConstant: 40).isActive = true
+            
+            // Target-action
             button.addTarget(self, action: #selector(ingredientTapped(_:)), for: .touchUpInside)
             
-            button.accessibilityIdentifier = ingredient // para saber qual ingrediente é
+            // Identify which ingredient this button represents
+            button.accessibilityIdentifier = ingredient
+            
             ingredientsStackView.addArrangedSubview(button)
         }
     }
@@ -139,9 +159,9 @@ final class EditCoffeeView: UIViewController {
         let mainStack = UIStackView(arrangedSubviews: [
             coffeeImageView,
             headerStack,
-            UILabel(text: "Description", bold: true, size: 20),
+            UILabel(text: "Descrição", bold: true, size: 20),
             descriptionLabel,
-            UILabel(text: "Ingredients", bold: true, size: 20),
+            UILabel(text: "Ingredientes", bold: true, size: 20),
             ingredientsStackView,
             addToCartButton
         ])
@@ -174,3 +194,4 @@ private extension UILabel {
         self.font = bold ? UIFont.boldSystemFont(ofSize: size) : UIFont.systemFont(ofSize: size)
     }
 }
+

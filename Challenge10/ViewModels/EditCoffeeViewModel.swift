@@ -29,7 +29,6 @@ final class EditCoffeeViewModel {
         self.baseIngredients = beverage.ingredients
     }
     
-    // Exibe os ingredientes originais + extras possíveis
     var availableIngredients: [String] {
         let current = baseIngredients + addedIngredients
         let missing = extraIngredients.filter { !current.contains($0) }
@@ -37,19 +36,15 @@ final class EditCoffeeViewModel {
     }
     
     func toggleIngredient(_ ingredient: String) {
-        // Se for um ingrediente base (ex: “Milk” do Cappuccino original), ignoramos
         if baseIngredients.contains(ingredient) { return }
         
-        // Se já foi adicionado → remover
         if addedIngredients.contains(ingredient) {
             addedIngredients.removeAll { $0 == ingredient }
         }
-        // Se ainda não foi → adicionar
         else {
             addedIngredients.append(ingredient)
         }
         
-        // Atualiza o objeto beverage com o novo estado
         updateBeverage()
     }
     
