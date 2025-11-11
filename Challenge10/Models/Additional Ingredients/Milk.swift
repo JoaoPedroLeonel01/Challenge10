@@ -5,12 +5,26 @@
 //  Created by Daniel Leal PImenta on 07/11/25.
 //
 
+import UIKit
+
 struct Milk: Additional {
     
     let beverage: Drink
     
+    var name: String {
+        return beverage.name
+    }
+    
     var cost: Double {
         return beverage.cost + 0.5
+    }
+    
+    var image: UIImage {
+        return beverage.image
+    }
+    
+    var description: String {
+        return beverage.description
     }
     
     var ingredients: [String] {
