@@ -7,24 +7,24 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		CD00FB842EBE5C7A002584C3 /* Challenge10.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Challenge10.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD00FC8D2EC395C5002584C3 /* Challenge10.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Challenge10.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		CD00FB962EBE5C7B002584C3 /* Exceptions for "Challenge10" folder in "Challenge10" target */ = {
+		CD00FC9F2EC395C6002584C3 /* Exceptions for "Challenge10" folder in "Challenge10" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = CD00FB832EBE5C7A002584C3 /* Challenge10 */;
+			target = CD00FC8C2EC395C5002584C3 /* Challenge10 */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		CD00FB862EBE5C7A002584C3 /* Challenge10 */ = {
+		CD00FC8F2EC395C5002584C3 /* Challenge10 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				CD00FB962EBE5C7B002584C3 /* Exceptions for "Challenge10" folder in "Challenge10" target */,
+				CD00FC9F2EC395C6002584C3 /* Exceptions for "Challenge10" folder in "Challenge10" target */,
 			);
 			path = Challenge10;
 			sourceTree = "<group>";
@@ -32,7 +32,7 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		CD00FB812EBE5C7A002584C3 /* Frameworks */ = {
+		CD00FC8A2EC395C5002584C3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -42,18 +42,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		CD00FB7B2EBE5C7A002584C3 = {
+		CD00FC842EC395C5002584C3 = {
 			isa = PBXGroup;
 			children = (
-				CD00FB862EBE5C7A002584C3 /* Challenge10 */,
-				CD00FB852EBE5C7A002584C3 /* Products */,
+				CD00FC8F2EC395C5002584C3 /* Challenge10 */,
+				CD00FC8E2EC395C5002584C3 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		CD00FB852EBE5C7A002584C3 /* Products */ = {
+		CD00FC8E2EC395C5002584C3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CD00FB842EBE5C7A002584C3 /* Challenge10.app */,
+				CD00FC8D2EC395C5002584C3 /* Challenge10.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,64 +61,64 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CD00FB832EBE5C7A002584C3 /* Challenge10 */ = {
+		CD00FC8C2EC395C5002584C3 /* Challenge10 */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CD00FB972EBE5C7B002584C3 /* Build configuration list for PBXNativeTarget "Challenge10" */;
+			buildConfigurationList = CD00FCA02EC395C6002584C3 /* Build configuration list for PBXNativeTarget "Challenge10" */;
 			buildPhases = (
-				CD00FB802EBE5C7A002584C3 /* Sources */,
-				CD00FB812EBE5C7A002584C3 /* Frameworks */,
-				CD00FB822EBE5C7A002584C3 /* Resources */,
+				CD00FC892EC395C5002584C3 /* Sources */,
+				CD00FC8A2EC395C5002584C3 /* Frameworks */,
+				CD00FC8B2EC395C5002584C3 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				CD00FB862EBE5C7A002584C3 /* Challenge10 */,
+				CD00FC8F2EC395C5002584C3 /* Challenge10 */,
 			);
 			name = Challenge10;
 			packageProductDependencies = (
 			);
 			productName = Challenge10;
-			productReference = CD00FB842EBE5C7A002584C3 /* Challenge10.app */;
+			productReference = CD00FC8D2EC395C5002584C3 /* Challenge10.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		CD00FB7C2EBE5C7A002584C3 /* Project object */ = {
+		CD00FC852EC395C5002584C3 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
-					CD00FB832EBE5C7A002584C3 = {
+					CD00FC8C2EC395C5002584C3 = {
 						CreatedOnToolsVersion = 26.0.1;
 					};
 				};
 			};
-			buildConfigurationList = CD00FB7F2EBE5C7A002584C3 /* Build configuration list for PBXProject "Challenge10" */;
+			buildConfigurationList = CD00FC882EC395C5002584C3 /* Build configuration list for PBXProject "Challenge10" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = CD00FB7B2EBE5C7A002584C3;
+			mainGroup = CD00FC842EC395C5002584C3;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = CD00FB852EBE5C7A002584C3 /* Products */;
+			productRefGroup = CD00FC8E2EC395C5002584C3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CD00FB832EBE5C7A002584C3 /* Challenge10 */,
+				CD00FC8C2EC395C5002584C3 /* Challenge10 */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		CD00FB822EBE5C7A002584C3 /* Resources */ = {
+		CD00FC8B2EC395C5002584C3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -128,7 +128,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		CD00FB802EBE5C7A002584C3 /* Sources */ = {
+		CD00FC892EC395C5002584C3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -138,17 +138,18 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		CD00FB982EBE5C7B002584C3 /* Debug */ = {
+		CD00FCA12EC395C6002584C3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = TLXUVK2HK2;
+				DEVELOPMENT_TEAM = 8YAD22YX6D;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Challenge10/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -168,17 +169,18 @@
 			};
 			name = Debug;
 		};
-		CD00FB992EBE5C7B002584C3 /* Release */ = {
+		CD00FCA22EC395C6002584C3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = TLXUVK2HK2;
+				DEVELOPMENT_TEAM = 8YAD22YX6D;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Challenge10/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -198,7 +200,7 @@
 			};
 			name = Release;
 		};
-		CD00FB9A2EBE5C7B002584C3 /* Debug */ = {
+		CD00FCA32EC395C6002584C3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -262,7 +264,7 @@
 			};
 			name = Debug;
 		};
-		CD00FB9B2EBE5C7B002584C3 /* Release */ = {
+		CD00FCA42EC395C6002584C3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -322,25 +324,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CD00FB7F2EBE5C7A002584C3 /* Build configuration list for PBXProject "Challenge10" */ = {
+		CD00FC882EC395C5002584C3 /* Build configuration list for PBXProject "Challenge10" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CD00FB9A2EBE5C7B002584C3 /* Debug */,
-				CD00FB9B2EBE5C7B002584C3 /* Release */,
+				CD00FCA32EC395C6002584C3 /* Debug */,
+				CD00FCA42EC395C6002584C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CD00FB972EBE5C7B002584C3 /* Build configuration list for PBXNativeTarget "Challenge10" */ = {
+		CD00FCA02EC395C6002584C3 /* Build configuration list for PBXNativeTarget "Challenge10" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CD00FB982EBE5C7B002584C3 /* Debug */,
-				CD00FB992EBE5C7B002584C3 /* Release */,
+				CD00FCA12EC395C6002584C3 /* Debug */,
+				CD00FCA22EC395C6002584C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = CD00FB7C2EBE5C7A002584C3 /* Project object */;
+	rootObject = CD00FC852EC395C5002584C3 /* Project object */;
 }

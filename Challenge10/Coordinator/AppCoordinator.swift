@@ -17,8 +17,8 @@ class AppCoordinator: Coordinator {
     }
     
     func start() {
-        goToMenuView()
-
+//        showMenuView()
+        showEditCoffeeView()
         print("AppCoordinator started")
     }
     
@@ -55,4 +55,16 @@ class AppCoordinator: Coordinator {
     func goToRoot() {
         navigationController.popToRootViewController(animated: true)
     }
-}
+    
+    // No arquivo AppCoordinator.swift
+    func showEditCoffeeView() {
+        let editCoffeeVC = EditCoffeeView(viewModel: EditCoffeeViewModel(beverage: Cappuccino()))
+            
+        print("==========================================")
+        print(">>>> ESTOU 100% DENTRO DO showEditCoffeeView")
+        print(">>>> VOU CHAMAR O PUSH AGORA!")
+        print("==========================================")
+            
+        navigationController.pushViewController(editCoffeeVC, animated: true)
+        print("showEditCoffeeView called")
+    }}

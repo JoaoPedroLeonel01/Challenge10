@@ -2,38 +2,32 @@
 //  SceneDelegate.swift
 //  Challenge10
 //
-//  Created by Daniel Leal PImenta on 07/11/25.
+//  Created by Daniel Leal PImenta on 11/11/25.
 //
 
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
-
     var window: UIWindow?
-    
     var appCoordinator: AppCoordinator?
 
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-            guard let windowScene = (scene as? UIWindowScene) else { return }
-           
-            // 2. Crie a window
-            let window = UIWindow(windowScene: windowScene)
-            
-            // 3. Crie a UINavigationController (a base)
-            let navigation = UINavigationController()
-            
-            // 4. Crie o AppCoordinator e injete a navigation
-            appCoordinator = AppCoordinator(navigationController: navigation)
-            
-            // 5. Configure a window
-            window.rootViewController = navigation
-            self.window = window
-            window.makeKeyAndVisible()
-            
-            // 6. DÊ O START no fluxo do Coordinator
-            appCoordinator?.start()
-            print("SceneDelegate started")
-        }
+    func scene(_ scene: UIScene,
+               willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+
+        let window = UIWindow(windowScene: windowScene)
+
+        let navigationController = UINavigationController()
+        appCoordinator = AppCoordinator(navigationController: navigationController)
+
+        window.rootViewController = navigationController
+        self.window = window
+        window.makeKeyAndVisible()
+
+        appCoordinator?.start()
+        print("✅ SceneDelegate: AppCoordinator iniciado")
+    }
 
     func sceneDidDisconnect(_ scene: UIScene) {
         // Called as the scene is being released by the system.
