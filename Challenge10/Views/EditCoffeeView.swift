@@ -11,6 +11,7 @@ final class EditCoffeeView: UIViewController {
     
     // MARK: - Dependências
     private let viewModel: EditCoffeeViewModel
+    weak var coordinator: Coordinator?
     
     // MARK: - UI Elements
     private let scrollView = UIScrollView()
@@ -22,6 +23,17 @@ final class EditCoffeeView: UIViewController {
     private let descriptionLabel = UILabel()
     private let ingredientsStackView = UIStackView()
     private let addToCartButton = UIButton(type: .system)
+    
+    private let backButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setImage(UIImage(systemName: "chevron.left"), for: .normal)
+        button.setTitle(" Voltar", for: .normal)
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .medium)
+        button.tintColor = .label
+        button.setTitleColor(.label, for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
     
     // MARK: - Inicialização
     init(viewModel: EditCoffeeViewModel) {
@@ -38,8 +50,19 @@ final class EditCoffeeView: UIViewController {
         setupLayout()
         bindViewModel()
         configureView(with: viewModel.beverage)
+        
+        backButton.addTarget(self, action: #selector(backTapped), for: .touchUpInside)
+        addToCartButton.addTarget(self, action: #selector(addToCartTapped), for: .touchUpInside)
+        
     }
 
+    @objc private func backTapped() {
+        coordinator?.goBack()
+    }
+    
+    @objc private func addToCartTapped() {
+        coordinator?.goToFinalCoffeeView()
+    }
     
     // MARK: - Bind
     private func bindViewModel() {
@@ -107,13 +130,18 @@ final class EditCoffeeView: UIViewController {
     
     // MARK: - Layout
     private func setupLayout() {
+        view.addSubview(backButton)
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
+
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         contentView.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            backButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
+            backButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+
+            scrollView.topAnchor.constraint(equalTo: backButton.bottomAnchor, constant: 8),
             scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
@@ -122,8 +150,6 @@ final class EditCoffeeView: UIViewController {
             contentView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
             contentView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
             contentView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
-
-            // 👇 força o conteúdo a ter mesma largura da tela
             contentView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
         ])
 
@@ -170,7 +196,9 @@ final class EditCoffeeView: UIViewController {
         mainStack.spacing = 16
         mainStack.translatesAutoresizingMaskIntoConstraints = false
 
+        
         contentView.addSubview(mainStack)
+        
 
         NSLayoutConstraint.activate([
             coffeeImageView.heightAnchor.constraint(equalToConstant: 220),
@@ -184,6 +212,7 @@ final class EditCoffeeView: UIViewController {
             mainStack.heightAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.heightAnchor)
         ])
     }
+    
 }
 
 // MARK: - UILabel Helper

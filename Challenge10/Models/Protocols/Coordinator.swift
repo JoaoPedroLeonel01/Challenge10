@@ -7,7 +7,15 @@
 
 import UIKit
 
-protocol Coordinator {
+protocol Coordinator: AnyObject {
     var navigationController: UINavigationController { get set }
     func start()
+    
+    // MARK: - Métodos de navegação
+    
+    func goToMenuView()
+    func goToEditCoffeeView(drink: Drink)
+    func goToFinalCoffeeView()
+    func goBack()
+    func goToRoot()
 }

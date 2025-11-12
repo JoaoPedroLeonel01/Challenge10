@@ -7,13 +7,6 @@
 
 import UIKit
 
-// REMOVIDO: enum Section: Hashable, Sendable { case main }
-
-// Define o protocolo para a comunicação com o Coordinator
-protocol MenuViewControllerDelegate: AnyObject {
-    func menuViewController(didSelectDrink drink: Drink)
-}
-
 // CORREÇÃO: Adicionado @MainActor para isolamento de UI
 @MainActor
 class MenuView: UIViewController {
@@ -32,7 +25,7 @@ class MenuView: UIViewController {
     private var collectionView: UICollectionView!
     // REMOVIDO: private var dataSource: UICollectionViewDiffableDataSource<Section, AnyHashable>!
     
-    weak var delegate: MenuViewControllerDelegate?
+    weak var coordinator: Coordinator?
     
     // MARK: - UI Elements Header
     private let titleLabel: UILabel = {
@@ -163,7 +156,7 @@ extension MenuView: UICollectionViewDelegate, UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let selectedDrink = menuItems[indexPath.row]
         // Notifica o Coordinator sobre a seleção da bebida
-        delegate?.menuViewController(didSelectDrink: selectedDrink)
+        coordinator?.goToEditCoffeeView(drink: selectedDrink)
     }
 }
 

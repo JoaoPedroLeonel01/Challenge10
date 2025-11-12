@@ -25,7 +25,7 @@ class AppCoordinator: Coordinator {
     // MARK: - Navegação entre telas
     func goToMenuView() {
         let menuVC = MenuView()
-        menuVC.delegate = self // ADICIONADO: Configura o AppCoordinator como delegate
+        menuVC.coordinator = self 
         
         navigationController.pushViewController(menuVC, animated: true)
         print("showMenuView called")
@@ -38,8 +38,10 @@ class AppCoordinator: Coordinator {
         
     }
     
-    func goToEditCoffeeView() {
-        let editCoffeeVC = EditCoffeeView()
+    func goToEditCoffeeView(drink: Drink) {
+        let editCoffeeViewModel = EditCoffeeViewModel(beverage: drink)
+        let editCoffeeVC = EditCoffeeView(viewModel: editCoffeeViewModel)
+        editCoffeeVC.coordinator = self
         
         navigationController.pushViewController(editCoffeeVC, animated: true)
     }
