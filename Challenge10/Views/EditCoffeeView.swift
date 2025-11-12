@@ -21,7 +21,18 @@ final class EditCoffeeView: UIViewController {
     private let priceLabel = UILabel()
     private let descriptionLabel = UILabel()
     private let ingredientsStackView = UIStackView()
+    
+    // (O layout dos botões que você pediu)
     private let addToCartButton = UIButton(type: .system)
+    private let buyNowButton = UIButton(type: .system)
+    
+    private let buttonStackView: UIStackView = {
+        let stack = UIStackView()
+        stack.axis = .vertical // <<< Um em cima do outro
+        stack.spacing = 16
+        stack.distribution = .fillEqually
+        return stack
+    }()
     
     // MARK: - Inicialização
     init(viewModel: EditCoffeeViewModel) {
@@ -35,9 +46,23 @@ final class EditCoffeeView: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         title = "Edite sua bebida"
+        
+        // <<< ADICIONADO: O ÍCONE DO CARRINHO >>>
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            image: UIImage(systemName: "cart"), // Ícone de sistema
+            style: .plain,
+            target: self,
+            action: #selector(didTapCartIcon) // Chama a nova função
+        )
+        // --- FIM DA ADIÇÃO ---
+        
         setupLayout()
         bindViewModel()
         configureView(with: viewModel.beverage)
+        
+        // Liga os botões
+        addToCartButton.addTarget(self, action: #selector(didTapAddToCart), for: .touchUpInside)
+        buyNowButton.addTarget(self, action: #selector(didTapBuyNow), for: .touchUpInside)
     }
 
     
@@ -52,6 +77,7 @@ final class EditCoffeeView: UIViewController {
     
     // MARK: - Configuração da View
     private func configureView(with beverage: Drink) {
+        // (Isso agora funciona graças à correção do bug)
         coffeeImageView.image = beverage.image
         titleLabel.text = beverage.name
         priceLabel.text = String(format: "R$ %.2f", beverage.cost)
@@ -64,8 +90,6 @@ final class EditCoffeeView: UIViewController {
         
         for ingredient in ingredients {
             let button = UIButton(type: .system)
-            
-            // Use UIButton.Configuration to avoid deprecated contentEdgeInsets
             var config = UIButton.Configuration.plain()
             config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0)
             config.title = ingredient
@@ -76,26 +100,15 @@ final class EditCoffeeView: UIViewController {
                 return attrs
             }
             button.configuration = config
-            
-            // Alignment and layout
             button.contentHorizontalAlignment = .leading
             button.heightAnchor.constraint(equalToConstant: 40).isActive = true
-            
-            // Layer styling
             button.layer.cornerRadius = 8
             button.layer.borderWidth = 1
             button.layer.borderColor = UIColor.systemGray4.cgColor
             button.layer.masksToBounds = true
-            
-            // Background depending on selection
             button.backgroundColor = selected.contains(ingredient) ? UIColor.systemGreen.withAlphaComponent(0.2) : .clear
-            
-            // Target-action
             button.addTarget(self, action: #selector(ingredientTapped(_:)), for: .touchUpInside)
-            
-            // Identify which ingredient this button represents
             button.accessibilityIdentifier = ingredient
-            
             ingredientsStackView.addArrangedSubview(button)
         }
     }
@@ -104,6 +117,29 @@ final class EditCoffeeView: UIViewController {
         guard let ingredient = sender.accessibilityIdentifier else { return }
         viewModel.toggleIngredient(ingredient)
     }
+    
+    // --- AÇÕES DOS BOTÕES ---
+    
+    @objc private func didTapAddToCart() {
+        print("Botão 'Adicionar' tocado.")
+        viewModel.didTapAddToCart()
+    }
+    
+    @objc private func didTapBuyNow() {
+        print("Botão 'Compre Agora' tocado.")
+        viewModel.didTapBuyNow()
+    }
+    
+    /**
+     <<< ADICIONADO: Ação do Ícone do Carrinho >>>
+     Apenas avisa o ViewModel.
+     */
+    @objc private func didTapCartIcon() {
+        print("Ícone do Carrinho tocado.")
+        viewModel.didTapCartIcon()
+    }
+    
+    // --- FIM DA ADIÇÃO ---
     
     // MARK: - Layout
     private func setupLayout() {
@@ -117,20 +153,17 @@ final class EditCoffeeView: UIViewController {
             scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-
             contentView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
             contentView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
             contentView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
             contentView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
-
-            // 👇 força o conteúdo a ter mesma largura da tela
             contentView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
         ])
 
-        // Configurações visuais
         coffeeImageView.contentMode = .scaleAspectFill
         coffeeImageView.layer.cornerRadius = 12
         coffeeImageView.clipsToBounds = true
+        coffeeImageView.backgroundColor = .systemGray5
 
         titleLabel.font = UIFont(name: "TimesNewRomanPS-BoldMT", size: 34)
         titleLabel.textAlignment = .center
@@ -145,13 +178,32 @@ final class EditCoffeeView: UIViewController {
         ingredientsStackView.axis = .vertical
         ingredientsStackView.spacing = 10
 
+        
+        // --- MUDANÇA DE LAYOUT (Botões) ---
+        
+        // Botão "Adicionar ao Carrinho" (Borda)
         addToCartButton.setTitle("Adicionar ao Carrinho", for: .normal)
-        addToCartButton.backgroundColor = UIColor(red: 0/255, green: 48/255, blue: 90/255, alpha: 1)
-        addToCartButton.setTitleColor(.white, for: .normal)
+        addToCartButton.backgroundColor = .systemBackground
+        addToCartButton.tintColor = .systemBlue
         addToCartButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 18)
         addToCartButton.layer.cornerRadius = 12
+        addToCartButton.layer.borderWidth = 2
+        addToCartButton.layer.borderColor = UIColor.systemBlue.cgColor
         addToCartButton.heightAnchor.constraint(equalToConstant: 55).isActive = true
+        
+        // Botão "Compre Agora" (Preenchido)
+        buyNowButton.setTitle("Compre Agora", for: .normal)
+        buyNowButton.backgroundColor = .systemBlue
+        buyNowButton.tintColor = .white
+        buyNowButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 18)
+        buyNowButton.layer.cornerRadius = 12
+        buyNowButton.heightAnchor.constraint(equalToConstant: 55).isActive = true
 
+        buttonStackView.addArrangedSubview(addToCartButton)
+        buttonStackView.addArrangedSubview(buyNowButton)
+        
+        // --- FIM DA MUDANÇA ---
+        
         let headerStack = UIStackView(arrangedSubviews: [titleLabel, priceLabel])
         headerStack.axis = .horizontal
         headerStack.distribution = .equalSpacing
@@ -163,7 +215,7 @@ final class EditCoffeeView: UIViewController {
             descriptionLabel,
             UILabel(text: "Ingredientes", bold: true, size: 20),
             ingredientsStackView,
-            addToCartButton
+            buttonStackView
         ])
 
         mainStack.axis = .vertical
@@ -174,13 +226,10 @@ final class EditCoffeeView: UIViewController {
 
         NSLayoutConstraint.activate([
             coffeeImageView.heightAnchor.constraint(equalToConstant: 220),
-
             mainStack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 20),
             mainStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             mainStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             mainStack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -40),
-
-            // 👇 força o stack a ocupar ao menos a altura da tela
             mainStack.heightAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.heightAnchor)
         ])
     }
@@ -194,4 +243,3 @@ private extension UILabel {
         self.font = bold ? UIFont.boldSystemFont(ofSize: size) : UIFont.systemFont(ofSize: size)
     }
 }
-

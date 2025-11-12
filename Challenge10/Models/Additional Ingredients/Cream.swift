@@ -19,7 +19,7 @@ struct Cream: Additional {
         return beverage.cost + 1.25
     }
     
-    var image: UIImage {
+    var image: UIImage? {
         return beverage.image
     }
     

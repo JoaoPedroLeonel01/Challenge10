@@ -5,12 +5,12 @@
 //  Created by Daniel Leal PImenta on 07/11/25.
 //
 
-import UIKit
+import UIKit 
 
 protocol Drink {
     var name: String { get }
-    var cost: Double { get }
-    var image: UIImage { get }
     var description: String { get }
+    var image: UIImage? { get }
+    var cost: Double { get }
     var ingredients: [String] { get }
 }
