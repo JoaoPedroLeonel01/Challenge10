@@ -10,7 +10,7 @@ import UIKit
 struct SimpleDrink: Drink {
     var name: String
     var cost: Double
-    var image: UIImage
+    var image: UIImage?
     var description: String
     var ingredients: [String]
 }

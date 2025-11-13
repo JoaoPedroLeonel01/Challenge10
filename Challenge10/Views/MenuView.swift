@@ -7,13 +7,12 @@
 
 import UIKit
 
-// CORREÇÃO: Adicionado @MainActor para isolamento de UI
 @MainActor
 class MenuView: UIViewController {
 
     // MARK: - Propriedades
     
-    // Lista de bebidas (o seu Model)
+    // Model
     private let menuItems: [Drink] = [
         Cappuccino(),
         Espresso(),
@@ -23,16 +22,14 @@ class MenuView: UIViewController {
     ]
     
     private var collectionView: UICollectionView!
-    // REMOVIDO: private var dataSource: UICollectionViewDiffableDataSource<Section, AnyHashable>!
-    
     weak var coordinator: Coordinator?
     
     // MARK: - UI Elements Header
+    
     private let titleLabel: UILabel = {
         let label = UILabel()
         label.text = "Coffee"
-        label.textAlignment = .center
-        // Usando uma fonte alternativa se TimesNewRomanPS-BoldMT não estiver disponível
+        label.textAlignment = .left
         label.font = UIFont(name: "TimesNewRomanPS-BoldMT", size: 34) ?? UIFont.systemFont(ofSize: 34, weight: .bold)
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -41,142 +38,241 @@ class MenuView: UIViewController {
     private let subtitleLabel: UILabel = {
         let label = UILabel()
         label.text = "Escolha seu pedido"
-        label.textAlignment = .center
+        label.textAlignment = .left
         label.font = UIFont.systemFont(ofSize: 18, weight: .regular)
         label.textColor = .secondaryLabel
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
-
+    
+    private let cartButton: UIButton = {
+        let button = UIButton(type: .system)
+        let image = UIImage(systemName: "cart")
+        button.setImage(image, for: .normal)
+        button.tintColor = .label
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.contentEdgeInsets = UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
+        return button
+    }()
 
     // MARK: - Ciclo de Vida
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
         view.backgroundColor = .systemBackground
         
-
         setupHeader()
         setupCollectionView()
         
-        // Remove a title bar da NavigationController
+        cartButton.addTarget(self, action: #selector(didTapCartIcon), for: .touchUpInside)
         navigationController?.setNavigationBarHidden(true, animated: false)
+        PersistenceService.shared.addObserver(self)
+    }
+
+    // Garante que o histórico atualize sempre que a tela aparecer (ex: ao voltar do carrinho)
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        collectionView.reloadData()
     }
     
-    // MARK: - Setup
+    
+    // MARK: - Setup Header
     
     private func setupHeader() {
-        let headerStack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
-        headerStack.axis = .vertical
-        headerStack.spacing = 4
-        headerStack.translatesAutoresizingMaskIntoConstraints = false
-        
-        view.addSubview(headerStack)
-        
+        let leftStack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
+        leftStack.axis = .vertical
+        leftStack.spacing = 4
+        leftStack.alignment = .leading
+        leftStack.translatesAutoresizingMaskIntoConstraints = false
+
+        let spacer = UIView()
+        spacer.translatesAutoresizingMaskIntoConstraints = false
+
+        let headerContainer = UIStackView(arrangedSubviews: [leftStack, spacer, cartButton])
+        headerContainer.axis = .horizontal
+        headerContainer.alignment = .center
+        headerContainer.spacing = 12
+        headerContainer.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(headerContainer)
+
+        spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        spacer.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        leftStack.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        leftStack.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        cartButton.setContentHuggingPriority(.required, for: .horizontal)
+        cartButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
         NSLayoutConstraint.activate([
-            headerStack.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            headerStack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20)
+            headerContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            headerContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            headerContainer.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20)
         ])
     }
+    
+    // MARK: - Setup CollectionView
     
     private func setupCollectionView() {
         collectionView = UICollectionView(frame: .zero, collectionViewLayout: createLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
         collectionView.backgroundColor = .clear
         collectionView.delegate = self
-        collectionView.dataSource = self // ADICIONADO: Define o próprio ViewController como dataSource
+        collectionView.dataSource = self
         
-        // Registrar a célula (presumindo que CoffeeCardCell foi criada)
+        // Registra Célula de Café
         collectionView.register(CoffeeCardCell.self, forCellWithReuseIdentifier: CoffeeCardCell.reuseIdentifier)
+        // Registra Célula de Histórico (NOVO)
+        collectionView.register(HistoryContainerCell.self, forCellWithReuseIdentifier: HistoryContainerCell.reuseIdentifier)
         
-        // Adicionar o CollectionView à View
         view.addSubview(collectionView)
         
-        // Configurar as constraints
         NSLayoutConstraint.activate([
-            // O CollectionView deve começar abaixo do subtítulo
             collectionView.topAnchor.constraint(equalTo: subtitleLabel.bottomAnchor, constant: 16),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            // Agora a collection vai até o final da tela, englobando tudo
             collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
     
+    // MARK: - Layout Compositional
+    
     private func createLayout() -> UICollectionViewLayout {
-        // Cria um item de largura total e altura fixa (ou estimada)
-        let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .absolute(200))
-        let item = NSCollectionLayoutItem(layoutSize: itemSize)
-        
-        // Cria o grupo com o item
-        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(120))
-        let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
-        
-        // Cria a seção
-        let section = NSCollectionLayoutSection(group: group)
-        section.interGroupSpacing = 0
-        
-        return UICollectionViewCompositionalLayout(section: section)
+        return UICollectionViewCompositionalLayout { (sectionIndex, layoutEnvironment) -> NSCollectionLayoutSection? in
+            
+            if sectionIndex == 0 {
+                // --- SEÇÃO 0: Lista de Bebidas ---
+                let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .absolute(200))
+                let item = NSCollectionLayoutItem(layoutSize: itemSize)
+                
+                // Espaçamento vertical entre os cartões
+                item.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)
+                
+                let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(200))
+                let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
+                
+                let section = NSCollectionLayoutSection(group: group)
+                // Margem inferior extra para separar do histórico
+                section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 24, trailing: 0)
+                return section
+                
+            } else {
+                // --- SEÇÃO 1: Histórico (Container) ---
+                let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(200))
+                let item = NSCollectionLayoutItem(layoutSize: itemSize)
+                
+                let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(200))
+                let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
+                
+                let section = NSCollectionLayoutSection(group: group)
+                section.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 40, trailing: 16)
+                return section
+            }
+        }
     }
 
-    // REMOVIDO: MARK: - Data Source e suas funções
+    @objc private func didTapCartIcon() {
+        coordinator?.goToFinalCoffeeView()
+    }
 }
 
-// MARK: - UICollectionViewDelegate & UICollectionViewDataSource
-// ADICIONADO: Conformidade com UICollectionViewDataSource
+// MARK: - UICollectionView Delegate & DataSource
+
 extension MenuView: UICollectionViewDelegate, UICollectionViewDataSource {
     
-    // UICollectionViewDataSource - Retorna o número de seções (1)
     func numberOfSections(in collectionView: UICollectionView) -> Int {
-        return 1
+        return 2 // 0: Cafés, 1: Histórico
     }
     
-    // UICollectionViewDataSource - Retorna o número de itens (5)
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return menuItems.count
-    }
-    
-    // UICollectionViewDataSource - Configura a célula para um IndexPath
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard let cell = collectionView.dequeueReusableCell(
-            withReuseIdentifier: CoffeeCardCell.reuseIdentifier,
-            for: indexPath) as? CoffeeCardCell else {
-            fatalError("Não foi possível criar CoffeeCardCell")
+        if section == 0 {
+            return menuItems.count
+        } else {
+            // Seção de histórico: só mostra se tiver itens no histórico
+            let orders = PersistenceService.shared.loadHistory()
+            return orders.isEmpty ? 0 : 1
         }
-        
-        // Configuração da célula usando o item do array
-        let drink = menuItems[indexPath.row]
-        let viewModel = MenuViewModel(item: drink)
-        cell.configure(with: viewModel)
-        
-        return cell
     }
     
-    // UICollectionViewDelegate - Lógica de seleção (Redirecionamento)
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        
+        if indexPath.section == 0 {
+            // --- Célula de Café ---
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: CoffeeCardCell.reuseIdentifier, for: indexPath) as? CoffeeCardCell else {
+                fatalError("Erro ao criar CoffeeCardCell")
+            }
+            let drink = menuItems[indexPath.row]
+            let viewModel = MenuViewModel(item: drink)
+            cell.configure(with: viewModel)
+            return cell
+            
+        } else {
+            // --- Célula de Histórico ---
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: HistoryContainerCell.reuseIdentifier, for: indexPath) as? HistoryContainerCell else {
+                fatalError("Erro ao criar HistoryContainerCell")
+            }
+            let orders = PersistenceService.shared.loadHistory()
+            cell.configure(with: orders)
+            return cell
+        }
+    }
+    
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let selectedDrink = menuItems[indexPath.row]
-        // Notifica o Coordinator sobre a seleção da bebida
-        coordinator?.goToEditCoffeeView(drink: selectedDrink)
+        // Só navega se clicar na lista de cafés
+        if indexPath.section == 0 {
+            let selectedDrink = menuItems[indexPath.row]
+            coordinator?.goToEditCoffeeView(drink: selectedDrink)
+        }
+    }
+}
+
+// MARK: - Célula Wrapper do Histórico (NOVA)
+// Esta célula "engole" a sua OrderHistoryView para que ela funcione dentro da lista
+class HistoryContainerCell: UICollectionViewCell {
+    static let reuseIdentifier = "HistoryContainerCell"
+    
+    private let historyView = OrderHistoryView()
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        contentView.addSubview(historyView)
+        historyView.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            historyView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            historyView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            historyView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            historyView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+            
+            // Define uma altura mínima para garantir que apareça, mas deixa crescer se precisar
+            historyView.heightAnchor.constraint(greaterThanOrEqualToConstant: 180)
+        ])
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    // Ajuste o tipo [Order] conforme seu model real
+    func configure(with orders: [Order]) {
+        historyView.configure(with: orders)
     }
 }
 
 
-// O código da CoffeeCardCell permanece o mesmo
+// MARK: - Célula de Cartão de Café (ORIGINAL)
 class CoffeeCardCell: UICollectionViewCell {
     
     static let reuseIdentifier = "CoffeeCardCell"
 
     // MARK: - UI Elements
-    
-    // View principal para dar a aparência de cartão (sombra, cantos arredondados)
     private let cardView: UIView = {
         let view = UIView()
         view.layer.cornerRadius = 12
-        view.layer.masksToBounds = true // Recorte o conteúdo da imagem
-        view.backgroundColor = .systemBackground // Fundo branco
+        view.layer.masksToBounds = true
+        view.backgroundColor = .systemBackground
         view.translatesAutoresizingMaskIntoConstraints = false
         
-        // Configuração da sombra
         view.layer.shadowColor = UIColor.black.cgColor
         view.layer.shadowOpacity = 0.1
         view.layer.shadowOffset = CGSize(width: 0, height: 4)
@@ -207,7 +303,6 @@ class CoffeeCardCell: UICollectionViewCell {
         return label
     }()
     
-    // View de overlay para melhorar a legibilidade do texto na imagem
     private let textOverlay: UIView = {
         let view = UIView()
         view.backgroundColor = UIColor.black.withAlphaComponent(0.4)
@@ -225,7 +320,6 @@ class CoffeeCardCell: UICollectionViewCell {
     }()
 
     // MARK: - Initializer
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupViews()
@@ -236,36 +330,28 @@ class CoffeeCardCell: UICollectionViewCell {
     }
     
     // MARK: - Setup & Configuration
-    
     private func setupViews() {
-        // Adiciona a sombra e cantos arredondados (CardView) ao contentView
         contentView.addSubview(cardView)
-
-        // Adiciona subviews dentro da CardView (onde masksToBounds = true)
         cardView.addSubview(imageView)
         cardView.addSubview(textOverlay)
         cardView.addSubview(textStackView)
         
         NSLayoutConstraint.activate([
-            // 1. CardView preenche o contentView com margens para a sombra
             cardView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
             cardView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             cardView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             cardView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
             
-            // 2. ImageView preenche a CardView
             imageView.topAnchor.constraint(equalTo: cardView.topAnchor),
             imageView.leadingAnchor.constraint(equalTo: cardView.leadingAnchor),
             imageView.trailingAnchor.constraint(equalTo: cardView.trailingAnchor),
             imageView.bottomAnchor.constraint(equalTo: cardView.bottomAnchor),
             
-            // 3. Overlay preenche a parte inferior da CardView (apenas para escurecer o fundo do texto)
             textOverlay.leadingAnchor.constraint(equalTo: cardView.leadingAnchor),
             textOverlay.trailingAnchor.constraint(equalTo: cardView.trailingAnchor),
             textOverlay.bottomAnchor.constraint(equalTo: cardView.bottomAnchor),
             textOverlay.heightAnchor.constraint(equalToConstant: 60),
 
-            // 4. Stack de texto (Nome e Preço) fica dentro do Overlay
             textStackView.topAnchor.constraint(equalTo: textOverlay.topAnchor, constant: 8),
             textStackView.leadingAnchor.constraint(equalTo: textOverlay.leadingAnchor, constant: 16),
             textStackView.trailingAnchor.constraint(equalTo: textOverlay.trailingAnchor, constant: -16),
@@ -279,7 +365,6 @@ class CoffeeCardCell: UICollectionViewCell {
         imageView.image = viewModel.image
     }
     
-    // Para animações de seleção
     override var isHighlighted: Bool {
         didSet {
             UIView.animate(withDuration: 0.2) {
@@ -287,5 +372,16 @@ class CoffeeCardCell: UICollectionViewCell {
                 self.cardView.layer.opacity = self.isHighlighted ? 0.8 : 1.0
             }
         }
+    }
+    
+    
+}
+
+extension MenuView: OrderHistoryObserver {
+    func orderHistoryDidUpdate() {
+
+        collectionView.performBatchUpdates({
+            collectionView.reloadSections(IndexSet(integer: 1))
+        })
     }
 }

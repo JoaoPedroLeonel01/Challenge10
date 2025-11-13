@@ -8,8 +8,9 @@
 import UIKit
 
 struct Cream: Additional {
-    
+
     let beverage: Drink
+
     
     var name: String {
         return beverage.name
@@ -19,7 +20,7 @@ struct Cream: Additional {
         return beverage.cost + 1.25
     }
     
-    var image: UIImage {
+    var image: UIImage? {
         return beverage.image
     }
     
